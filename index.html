@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmileCraft Dental Clinic — Creating Beautiful Smiles</title>
+  <meta name="description" content="SmileCraft Dental Clinic offers world-class dental care with advanced technology, expert dentists, and a comfortable environment. Book your appointment today!">
+  <meta name="keywords" content="dental clinic, dentist, teeth whitening, dental implants, braces, smile makeover, root canal">
+  <meta name="author" content="SmileCraft Dental Clinic">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563EB',
+            sky: '#38BDF8',
+            bg: '#F8FAFC',
+            dark: '#0F172A',
+            cyan: '#06B6D4',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-bg text-dark overflow-x-hidden">
+
+  <!-- ==================== PAGE LOADER ==================== -->
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-tooth">🦷</div>
+    <div class="loader-text">SmileCraft</div>
+  </div>
+
+  <!-- ==================== SCROLL PROGRESS BAR ==================== -->
+  <div id="scrollProgress" class="scroll-progress" style="width: 0%;"></div>
+
+  <!-- ==================== CURSOR GLOW (Desktop Only) ==================== -->
+  <div id="cursorGlow" class="cursor-glow"></div>
+
+  <!-- ==================== PARTICLE CANVAS ==================== -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" class="nav-blur fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-white/30">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+          🦷
+        </div>
+        <span class="text-xl font-bold text-dark">Smile<span class="animated-text-gradient">Craft</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#hero" class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-300">Home</a>
+        <a href="#services" class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-300">Services</a>
+        <a href="#doctors" class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-300">Doctors</a>
+        <a href="#why-us" class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-300">Why Us</a>
+        <a href="#testimonials" class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-300">Reviews</a>
+        <a href="#contact" class="nav-link text-sm font-medium text-slate-600 hover:text-primary transition-colors duration-300">Contact</a>
+      </div>
+
+      <!-- Book Button -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#contact" class="magnetic-btn ripple-btn bg-primary text-white px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-blue-700 transition-colors duration-300 shadow-lg shadow-primary/30">
+          Book Appointment
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300">
+        <span class="iconify" data-icon="lucide:menu" data-width="22"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white z-[60] shadow-2xl p-8">
+    <button id="closeMenu" class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary/10 text-primary mb-8">
+      <span class="iconify" data-icon="lucide:x" data-width="22"></span>
+    </button>
+    <div class="flex flex-col gap-6">
+      <a href="#hero" class="text-lg font-medium text-dark hover:text-primary transition-colors">Home</a>
+      <a href="#services" class="text-lg font-medium text-dark hover:text-primary transition-colors">Services</a>
+      <a href="#doctors" class="text-lg font-medium text-dark hover:text-primary transition-colors">Doctors</a>
+      <a href="#why-us" class="text-lg font-medium text-dark hover:text-primary transition-colors">Why Us</a>
+      <a href="#testimonials" class="text-lg font-medium text-dark hover:text-primary transition-colors">Reviews</a>
+      <a href="#contact" class="text-lg font-medium text-dark hover:text-primary transition-colors">Contact</a>
+      <a href="#contact" class="ripple-btn bg-primary text-white px-6 py-3 rounded-xl font-semibold text-center mt-4 shadow-lg shadow-primary/30">Book Appointment</a>
+    </div>
+  </div>
+  <div id="menuOverlay" class="fixed inset-0 bg-dark/40 z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- Floating Shapes -->
+    <div class="float-shape w-72 h-72 bg-primary top-20 -left-20 morph-blob" style="animation-duration:6s"></div>
+    <div class="float-shape w-48 h-48 bg-sky top-40 right-10 morph-blob" style="animation-duration:8s"></div>
+    <div class="float-shape w-32 h-32 bg-cyan bottom-20 left-1/4" style="animation-duration:7s"></div>
+    <div class="float-shape w-56 h-56 bg-primary/60 -bottom-10 right-1/3 morph-blob" style="animation-duration:9s"></div>
+    <div class="float-shape w-24 h-24 bg-sky/80 top-1/3 left-1/2" style="animation-duration:5s"></div>
+
+    <!-- Glow Orbs -->
+    <div class="glow-orb w-96 h-96 bg-primary -top-20 -right-20"></div>
+    <div class="glow-orb w-64 h-64 bg-sky bottom-0 left-10"></div>
+
+    <!-- Spinning tooth decoration -->
+    <div class="absolute top-32 right-20 text-primary/10 spin-slow text-9xl hidden lg:block">🦷</div>
+
+    <!-- Content -->
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-20 w-full relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left -->
+        <div class="space-y-8">
+          <!-- Badge -->
+          <div class="fade-up inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium badge-pulse">
+            <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+            #1 Rated Dental Clinic in City
+          </div>
+
+          <!-- Heading with Typewriter -->
+          <h1 class="fade-up stagger-1 text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            Creating <span class="animated-text-gradient" id="typewriterText">Beautiful Smiles</span><span class="typewriter"></span> with Modern Dentistry
+          </h1>
+
+          <!-- Subheading -->
+          <p class="fade-up stagger-2 text-lg text-slate-500 leading-relaxed max-w-lg">
+            Experience world-class dental care with advanced technology, expert dentists, and a comfortable environment for the whole family.
+          </p>
+
+          <!-- Buttons -->
+          <div class="fade-up stagger-3 flex flex-wrap gap-4">
+            <a href="#contact" class="magnetic-btn ripple-btn bg-primary text-white px-8 py-4 rounded-2xl font-semibold text-base hover:bg-blue-700 transition-all duration-300 shadow-xl shadow-primary/30 hover:shadow-primary/50 flex items-center gap-2 group shimmer">
+              <span>Book Appointment</span>
+              <span class="iconify transition-transform duration-300 group-hover:translate-x-1" data-icon="lucide:arrow-right" data-width="18"></span>
+            </a>
+            <a href="#services" class="magnetic-btn ripple-btn bg-white text-dark px-8 py-4 rounded-2xl font-semibold text-base border border-slate-200 hover:border-primary/30 hover:text-primary transition-all duration-300 flex items-center gap-2">
+              <span class="iconify" data-icon="lucide:layers" data-width="18"></span>
+              Explore Services
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="fade-up stagger-4 flex items-center gap-6 pt-4">
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-2">
+                <img src="https://i.pinimg.com/736x/df/f7/85/dff7854ca33abb5da24300957734a492.jpg" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="Patient">
+                <img src="https://picsum.photos/seed/patient2/40/40" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="Patient">
+                <img src="https://picsum.photos/seed/patient3/40/40" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="Patient">
+                <img src="https://picsum.photos/seed/patient4/40/40" class="w-8 h-8 rounded-full border-2 border-white object-cover" alt="Patient">
+              </div>
+              <span class="text-sm text-slate-500">2000+ Happy Patients</span>
+            </div>
+            <div class="flex items-center gap-1 text-yellow-400">
+              <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+              <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+              <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+              <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+              <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+              <span class="text-sm font-semibold text-dark ml-1">4.9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="relative fade-up stagger-2">
+          <!-- Hero Image -->
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 img-reveal">
+            <img src="https://i.pinimg.com/736x/df/f7/85/dff7854ca33abb5da24300957734a492.jpg" alt="Happy patient with dentist" class="w-full h-[500px] lg:h-[600px] object-cover img-zoom">
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div>
+          </div>
+
+          <!-- Floating Appointment Card -->
+          <div class="float-card glass-card absolute -left-8 bottom-24 p-5 shadow-xl hidden lg:block" style="animation-delay: -1s;">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white icon-shine">
+                <span class="iconify" data-icon="lucide:calendar-check" data-width="24"></span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-dark">Next Available</p>
+                <p class="text-xs text-slate-500">Today, 2:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Card -->
+          <div class="float-card glass-card absolute -right-4 top-16 p-4 shadow-xl hidden lg:block" style="animation-delay: -3s; animation-duration: 5s;">
+            <div class="flex items-center gap-3">
+              <div class="text-yellow-400 text-lg">⭐</div>
+              <div>
+                <p class="text-lg font-bold text-dark">4.9/5</p>
+                <p class="text-xs text-slate-500">Patient Rating</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience Card -->
+          <div class="float-card glass-card absolute right-8 bottom-8 p-4 shadow-xl hidden lg:block pulse-glow" style="animation-delay: -2s; animation-duration: 6s;">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-sky/20 rounded-xl flex items-center justify-center text-sky">
+                <span class="iconify" data-icon="lucide:award" data-width="20"></span>
+              </div>
+              <div>
+                <p class="text-lg font-bold text-dark">15+</p>
+                <p class="text-xs text-slate-500">Years Experience</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="#ffffff" opacity=".3"></path>
+        <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="#ffffff" opacity=".5"></path>
+        <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="#F8FAFC"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== TRUSTED BY MARQUEE ==================== -->
+  <section class="py-8 border-y border-slate-200/50 bg-white/50">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">Trusted By Leading Organizations</p>
+      <div class="overflow-hidden relative">
+        <div class="marquee-track flex items-center gap-16 whitespace-nowrap">
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">MEDICARE+</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">HealthFirst</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">DentalPro</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">CareWell</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">SmileAssure</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">MedGroup</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">MEDICARE+</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">HealthFirst</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">DentalPro</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">CareWell</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">SmileAssure</span>
+          <span class="text-2xl font-bold text-slate-300 tracking-wide">MedGroup</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-24 relative">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-sky/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary uppercase tracking-widest mb-4">Our Services</p>
+        <h2 class="fade-up stagger-1 text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
+          Comprehensive <span class="animated-text-gradient">Dental Care</span>
+        </h2>
+        <p class="fade-up stagger-2 text-lg text-slate-500 mt-4 max-w-2xl mx-auto">
+          From routine checkups to advanced cosmetic procedures, we offer everything you need for a healthy, beautiful smile.
+        </p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="fade-up stagger-1 glass-card hover-lift p-8 group cursor-pointer tilt-card">
+          <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-primary group-hover:scale-110 transition-all duration-400 icon-shine">✨</div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition-colors">Teeth Whitening</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">Professional whitening treatments that brighten your smile by up to 8 shades in just one visit.</p>
+          <a href="#" class="inline-flex items-center gap-2 text-primary font-semibold text-sm group/link link-hover">
+            Learn More
+            <span class="iconify transition-transform duration-300 group-hover/link:translate-x-1" data-icon="lucide:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="fade-up stagger-2 glass-card hover-lift p-8 group cursor-pointer tilt-card">
+          <div class="w-14 h-14 bg-sky/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-sky group-hover:scale-110 transition-all duration-400 icon-shine">😁</div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-sky transition-colors">Smile Makeover</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">Complete smile transformation with veneers, bonding, and cosmetic contouring tailored to you.</p>
+          <a href="#" class="inline-flex items-center gap-2 text-sky font-semibold text-sm group/link link-hover">
+            Learn More
+            <span class="iconify transition-transform duration-300 group-hover/link:translate-x-1" data-icon="lucide:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="fade-up stagger-3 glass-card hover-lift p-8 group cursor-pointer tilt-card">
+          <div class="w-14 h-14 bg-cyan/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-cyan group-hover:scale-110 transition-all duration-400 icon-shine">🦷</div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-cyan transition-colors">Dental Implants</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">Permanent tooth replacement with titanium implants that look and feel completely natural.</p>
+          <a href="#" class="inline-flex items-center gap-2 text-cyan font-semibold text-sm group/link link-hover">
+            Learn More
+            <span class="iconify transition-transform duration-300 group-hover/link:translate-x-1" data-icon="lucide:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="fade-up stagger-4 glass-card hover-lift p-8 group cursor-pointer tilt-card">
+          <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-500 group-hover:scale-110 transition-all duration-400 icon-shine">😬</div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-purple-500 transition-colors">Braces & Aligners</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">Orthodontic solutions including Invisalign clear aligners and traditional braces for all ages.</p>
+          <a href="#" class="inline-flex items-center gap-2 text-purple-500 font-semibold text-sm group/link link-hover">
+            Learn More
+            <span class="iconify transition-transform duration-300 group-hover/link:translate-x-1" data-icon="lucide:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="fade-up stagger-5 glass-card hover-lift p-8 group cursor-pointer tilt-card">
+          <div class="w-14 h-14 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-500 group-hover:scale-110 transition-all duration-400 icon-shine">🪥</div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-emerald-500 transition-colors">Teeth Cleaning</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">Deep cleaning and polishing to remove plaque, tartar, and keep your gums healthy and fresh.</p>
+          <a href="#" class="inline-flex items-center gap-2 text-emerald-500 font-semibold text-sm group/link link-hover">
+            Learn More
+            <span class="iconify transition-transform duration-300 group-hover/link:translate-x-1" data-icon="lucide:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="fade-up stagger-6 glass-card hover-lift p-8 group cursor-pointer tilt-card">
+          <div class="w-14 h-14 bg-rose-500/10 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-rose-500 group-hover:scale-110 transition-all duration-400 icon-shine">🩺</div>
+          <h3 class="text-xl font-bold mb-3 group-hover:text-rose-500 transition-colors">Root Canal Treatment</h3>
+          <p class="text-slate-500 text-sm leading-relaxed mb-4">Painless root canal therapy using latest techniques to save your natural teeth from extraction.</p>
+          <a href="#" class="inline-flex items-center gap-2 text-rose-500 font-semibold text-sm group/link link-hover">
+            Learn More
+            <span class="iconify transition-transform duration-300 group-hover/link:translate-x-1" data-icon="lucide:arrow-right" data-width="16"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DOCTORS SECTION ==================== -->
+  <section id="doctors" class="py-24 bg-gradient-to-b from-white to-bg relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary uppercase tracking-widest mb-4">Our Team</p>
+        <h2 class="fade-up stagger-1 text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
+          Meet Our <span class="animated-text-gradient">Specialists</span>
+        </h2>
+        <p class="fade-up stagger-2 text-lg text-slate-500 mt-4 max-w-2xl mx-auto">
+          Our certified dental professionals bring years of expertise and a gentle touch to every procedure.
+        </p>
+      </div>
+
+      <!-- Doctor Cards -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Doctor 1 -->
+        <div class="fade-up stagger-1 group">
+          <div class="glass-card hover-lift overflow-hidden card-glow">
+            <!-- Image -->
+            <div class="relative h-72 overflow-hidden img-reveal">
+              <img src="https://i.pinimg.com/736x/42/88/b7/4288b7381c3ed2375f62a72678a8d44a.jpg" alt="Dr. Sarah Mitchell" class="w-full h-full object-cover img-zoom">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <a href="#contact" class="ripple-btn bg-primary text-white px-4 py-2 rounded-xl text-sm font-semibold w-full text-center block shadow-lg">
+                  Book Consultation
+                </a>
+              </div>
+            </div>
+            <!-- Info -->
+            <div class="p-6">
+              <h3 class="text-lg font-bold group-hover:text-primary transition-colors">Dr. Sarah Mitchell</h3>
+              <p class="text-primary text-sm font-medium">Cosmetic Dentist</p>
+              <div class="flex items-center gap-2 mt-3">
+                <span class="iconify text-primary" data-icon="lucide:award" data-width="14"></span>
+                <span class="text-sm text-slate-500">12 Years Experience</span>
+              </div>
+              <div class="flex items-center gap-1 mt-2 text-yellow-400">
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="text-xs text-slate-500 ml-1">5.0 (320 reviews)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div class="fade-up stagger-2 group">
+          <div class="glass-card hover-lift overflow-hidden card-glow">
+            <div class="relative h-72 overflow-hidden img-reveal">
+              <img src="https://i.pinimg.com/1200x/b8/b1/72/b8b1721a288c44e4670b78be6a007d56.jpg" alt="Dr. James Rodriguez" class="w-full h-full object-cover img-zoom">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <a href="#contact" class="ripple-btn bg-primary text-white px-4 py-2 rounded-xl text-sm font-semibold w-full text-center block shadow-lg">
+                  Book Consultation
+                </a>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold group-hover:text-primary transition-colors">Dr. James Rodriguez</h3>
+              <p class="text-sky text-sm font-medium">Implant Specialist</p>
+              <div class="flex items-center gap-2 mt-3">
+                <span class="iconify text-sky" data-icon="lucide:award" data-width="14"></span>
+                <span class="text-sm text-slate-500">18 Years Experience</span>
+              </div>
+              <div class="flex items-center gap-1 mt-2 text-yellow-400">
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="text-xs text-slate-500 ml-1">4.9 (280 reviews)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor 3 -->
+        <div class="fade-up stagger-3 group">
+          <div class="glass-card hover-lift overflow-hidden card-glow">
+            <div class="relative h-72 overflow-hidden img-reveal">
+              <img src="https://i.pinimg.com/1200x/c7/63/1b/c7631b20e347bef259469091f6b649f1.jpg" alt="Dr. Emily Chen" class="w-full h-full object-cover img-zoom">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div class="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                <a href="#contact" class="ripple-btn bg-primary text-white px-4 py-2 rounded-xl text-sm font-semibold w-full text-center block shadow-lg">
+                  Book Consultation
+                </a>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold group-hover:text-primary transition-colors">Dr. Emily Chen</h3>
+              <p class="text-cyan text-sm font-medium">Orthodontist</p>
+              <div class="flex items-center gap-2 mt-3">
+                <span class="iconify text-cyan" data-icon="lucide:award" data-width="14"></span>
+                <span class="text-sm text-slate-500">10 Years Experience</span>
+              </div>
+              <div class="flex items-center gap-1 mt-2 text-yellow-400">
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="iconify" data-icon="lucide:star" data-width="14"></span>
+                <span class="text-xs text-slate-500 ml-1">5.0 (210 reviews)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE US ==================== -->
+  <section id="why-us" class="py-24 relative overflow-hidden">
+    <div class="absolute top-1/2 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Image -->
+        <div class="fade-right relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 img-reveal">
+            <img src="https://i.pinimg.com/control1/1200x/ec/e3/07/ece307f050683fcc1060db0cb0ef7a3d.jpg" alt="SmileCraft Clinic Interior" class="w-full h-[400px] lg:h-[500px] object-cover img-zoom">
+          </div>
+          <!-- Floating stat cards -->
+          <div class="float-card glass-card absolute -bottom-6 -right-6 p-5 shadow-xl hidden md:block">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center icon-shine">
+                <span class="iconify text-white" data-icon="lucide:users" data-width="24"></span>
+              </div>
+              <div>
+                <p class="text-2xl font-bold text-dark counter counter-pop" data-target="2000" data-suffix="+">0</p>
+                <p class="text-xs text-slate-500">Happy Patients</p>
+              </div>
+            </div>
+          </div>
+          <div class="float-card glass-card absolute -top-6 -left-6 p-5 shadow-xl hidden md:block" style="animation-delay:-2s; animation-duration:5s;">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-sky rounded-xl flex items-center justify-center icon-shine">
+                <span class="iconify text-white" data-icon="lucide:trophy" data-width="24"></span>
+              </div>
+              <div>
+                <p class="text-2xl font-bold text-dark">15+</p>
+                <p class="text-xs text-slate-500">Years of Trust</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Features -->
+        <div class="fade-left space-y-8">
+          <div>
+            <p class="text-sm font-semibold text-primary uppercase tracking-widest mb-4">Why Choose Us</p>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+              Your Smile Deserves the <span class="animated-text-gradient">Best Care</span>
+            </h2>
+            <p class="text-lg text-slate-500 mt-4">
+              We combine cutting-edge technology with compassionate care to deliver dental experiences that exceed expectations.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Feature 1 -->
+            <div class="flex items-start gap-4 group hover-lift p-4 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-lg">
+              <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-400 icon-shine">
+                <span class="iconify text-primary group-hover:text-white transition-colors" data-icon="lucide:cpu" data-width="20"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg group-hover:text-primary transition-colors">Advanced Equipment</h4>
+                <p class="text-sm text-slate-500 mt-1">3D imaging, laser dentistry, and digital scans for precision treatment.</p>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="flex items-start gap-4 group hover-lift p-4 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-lg">
+              <div class="w-12 h-12 bg-sky/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-sky group-hover:text-white transition-all duration-400 icon-shine">
+                <span class="iconify text-sky group-hover:text-white transition-colors" data-icon="lucide:heart-handshake" data-width="20"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg group-hover:text-sky transition-colors">Pain-Free Treatment</h4>
+                <p class="text-sm text-slate-500 mt-1">Sedation options and gentle techniques ensure a comfortable experience.</p>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="flex items-start gap-4 group hover-lift p-4 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-lg">
+              <div class="w-12 h-12 bg-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-cyan group-hover:text-white transition-all duration-400 icon-shine">
+                <span class="iconify text-cyan group-hover:text-white transition-colors" data-icon="lucide:badge-check" data-width="20"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg group-hover:text-cyan transition-colors">Certified Specialists</h4>
+                <p class="text-sm text-slate-500 mt-1">Board-certified dentists with international training and credentials.</p>
+              </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="flex items-start gap-4 group hover-lift p-4 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-lg">
+              <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-400 icon-shine">
+                <span class="iconify text-emerald-500 group-hover:text-white transition-colors" data-icon="lucide:siren" data-width="20"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg group-hover:text-emerald-500 transition-colors">Emergency Care</h4>
+                <p class="text-sm text-slate-500 mt-1">24/7 emergency dental services for urgent situations and accidents.</p>
+              </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="flex items-start gap-4 group hover-lift p-4 rounded-2xl transition-all duration-300 hover:bg-white hover:shadow-lg">
+              <div class="w-12 h-12 bg-yellow-500/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-yellow-500 group-hover:text-white transition-all duration-400 icon-shine">
+                <span class="iconify text-yellow-500 group-hover:text-white transition-colors" data-icon="lucide:wallet" data-width="20"></span>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg group-hover:text-yellow-500 transition-colors">Affordable Pricing</h4>
+                <p class="text-sm text-slate-500 mt-1">Transparent pricing with insurance support and flexible payment plans.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS SECTION ==================== -->
+  <section class="py-20 bg-gradient-to-r from-primary via-blue-600 to-sky relative overflow-hidden animated-gradient">
+    <!-- Decorative -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-0 w-40 h-40 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-60 h-60 bg-white rounded-full translate-x-1/3 translate-y-1/3"></div>
+      <div class="absolute top-1/2 left-1/3 w-32 h-32 bg-white rounded-full morph-blob"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="fade-up stagger-1">
+          <p class="text-4xl md:text-5xl font-bold text-white counter counter-pop" data-target="2000" data-suffix="+">0</p>
+          <p class="text-white/70 text-sm mt-2">Happy Patients</p>
+        </div>
+        <div class="fade-up stagger-2">
+          <p class="text-4xl md:text-5xl font-bold text-white counter counter-pop" data-target="15" data-suffix="+">0</p>
+          <p class="text-white/70 text-sm mt-2">Years Experience</p>
+        </div>
+        <div class="fade-up stagger-3">
+          <p class="text-4xl md:text-5xl font-bold text-white counter counter-pop" data-target="25" data-suffix="+">0</p>
+          <p class="text-white/70 text-sm mt-2">Expert Dentists</p>
+        </div>
+        <div class="fade-up stagger-4">
+          <p class="text-4xl md:text-5xl font-bold text-white counter counter-pop" data-target="98" data-suffix="%">0</p>
+          <p class="text-white/70 text-sm mt-2">Success Rate</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BEFORE & AFTER ==================== -->
+  <section id="before-after" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary uppercase tracking-widest mb-4">Transformations</p>
+        <h2 class="fade-up stagger-1 text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
+          Real Smile <span class="animated-text-gradient">Transformations</span>
+        </h2>
+        <p class="fade-up stagger-2 text-lg text-slate-500 mt-4 max-w-2xl mx-auto">
+          See the remarkable results our patients have achieved through our advanced dental treatments.
+        </p>
+      </div>
+
+      <!-- Before/After Slider -->
+      <div class="fade-up max-w-4xl mx-auto">
+        <div class="ba-container w-full h-[400px] md:h-[500px] relative shadow-2xl shadow-primary/20 cursor-ew-resize select-none" id="baContainer">
+          <!-- After Image (Full width, behind) -->
+          <img src="https://i.pinimg.com/control1/1200x/e8/1e/ec/e81eec3d0af9cbaf702c7e41b75da7fb.jpg" alt="After treatment" class="w-full h-full object-cover absolute inset-0">
+          <!-- Before Image (Clipped by slider) -->
+          <div class="ba-slider" id="baSlider">
+            <img src="https://i.pinimg.com/control1/1200x/e8/1e/ec/e81eec3d0af9cbaf702c7e41b75da7fb.jpg" alt="Before treatment" class="w-full h-full object-cover absolute inset-0" style="width: 800px; min-width: 100vw;">
+          </div>
+          <!-- Handle -->
+          <div class="ba-handle" id="baHandle"></div>
+          <!-- Labels -->
+          <div class="absolute top-4 left-4 bg-dark/70 text-white px-3 py-1 rounded-lg text-sm font-semibold backdrop-blur-sm z-20">Before</div>
+          <div class="absolute top-4 right-4 bg-primary/70 text-white px-3 py-1 rounded-lg text-sm font-semibold backdrop-blur-sm z-20">After</div>
+        </div>
+        <p class="text-center text-sm text-slate-400 mt-4">← Drag the slider to compare →</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials" class="py-24 bg-gradient-to-b from-bg to-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-x-1/2"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-sky/5 rounded-full blur-3xl -translate-x-1/2"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <p class="fade-up text-sm font-semibold text-primary uppercase tracking-widest mb-4">Testimonials</p>
+        <h2 class="fade-up stagger-1 text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight">
+          What Our <span class="animated-text-gradient">Patients Say</span>
+        </h2>
+      </div>
+
+      <!-- Testimonial Cards -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="fade-up stagger-1 glass-card hover-lift p-8 relative card-glow">
+          <div class="absolute top-6 right-6 text-5xl text-primary/10 font-serif leading-none">"</div>
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+            "Professional staff, painless treatment, and an amazing experience. My smile has never looked better! Dr. Mitchell truly transformed my confidence."
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/review1/48/48" class="w-10 h-10 rounded-full object-cover border-2 border-primary/30" alt="Rebecca Thompson">
+            <div>
+              <p class="font-semibold text-sm">Rebecca Thompson</p>
+              <p class="text-xs text-slate-400">Smile Makeover Patient</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="fade-up stagger-2 glass-card hover-lift p-8 relative card-glow">
+          <div class="absolute top-6 right-6 text-5xl text-sky/10 font-serif leading-none">"</div>
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+            "I was terrified of dental procedures, but the team here made it completely painless. The implant feels just like my natural tooth. Highly recommend!"
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/review2/48/48" class="w-10 h-10 rounded-full object-cover border-2 border-sky/30" alt="Michael Davis">
+            <div>
+              <p class="font-semibold text-sm">Michael Davis</p>
+              <p class="text-xs text-slate-400">Dental Implant Patient</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="fade-up stagger-3 glass-card hover-lift p-8 relative card-glow">
+          <div class="absolute top-6 right-6 text-5xl text-cyan/10 font-serif leading-none">"</div>
+          <div class="flex items-center gap-1 mb-4 text-yellow-400">
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+            <span class="iconify" data-icon="lucide:star" data-width="16"></span>
+          </div>
+          <p class="text-slate-600 text-sm leading-relaxed mb-6">
+            "My kids actually enjoy visiting the dentist now! The children's area is wonderful, and Dr. Chen is so patient and gentle with braces adjustments."
+          </p>
+          <div class="flex items-center gap-3">
+            <img src="https://picsum.photos/seed/review3/48/48" class="w-10 h-10 rounded-full object-cover border-2 border-cyan/30" alt="Jennifer Walsh">
+            <div>
+              <p class="font-semibold text-sm">Jennifer Walsh</p>
+              <p class="text-xs text-slate-400">Braces & Aligners Patient</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA BANNER ==================== -->
+  <section id="contact" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="fade-up relative bg-gradient-to-r from-primary via-blue-600 to-sky rounded-3xl p-12 md:p-20 overflow-hidden shadow-2xl shadow-primary/30 animated-gradient">
+        <!-- Decorative shapes -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/3 translate-x-1/3 morph-blob"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/3 -translate-x-1/3 morph-blob" style="animation-delay: -3s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-32 h-32 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+
+        <!-- Content -->
+        <div class="relative text-center max-w-2xl mx-auto">
+          <div class="text-4xl mb-6 float-badge">🦷</div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4 text-glow">
+            Ready to Transform Your Smile?
+          </h2>
+          <p class="text-white/80 text-lg mb-8">
+            Book your appointment today and take the first step towards a healthier, more beautiful smile.
+          </p>
+
+          <!-- Appointment Form -->
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/20 max-w-lg mx-auto mb-8 animated-border">
+            <form id="appointmentForm" class="space-y-4">
+              <input type="text" placeholder="Your Name" required class="form-input-glow w-full bg-white/20 text-white placeholder-white/60 px-4 py-3 rounded-xl border border-white/30 focus:border-white/60 focus:bg-white/30 outline-none transition-all duration-300 text-sm">
+              <input type="tel" placeholder="Phone Number" required class="form-input-glow w-full bg-white/20 text-white placeholder-white/60 px-4 py-3 rounded-xl border border-white/30 focus:border-white/60 focus:bg-white/30 outline-none transition-all duration-300 text-sm">
+              <select required class="form-input-glow w-full bg-white/20 text-white/80 px-4 py-3 rounded-xl border border-white/30 focus:border-white/60 outline-none transition-all duration-300 text-sm appearance-none">
+                <option value="" class="text-dark">Select Service</option>
+                <option value="whitening" class="text-dark">Teeth Whitening</option>
+                <option value="makeover" class="text-dark">Smile Makeover</option>
+                <option value="implants" class="text-dark">Dental Implants</option>
+                <option value="braces" class="text-dark">Braces & Aligners</option>
+                <option value="cleaning" class="text-dark">Teeth Cleaning</option>
+                <option value="rootcanal" class="text-dark">Root Canal</option>
+              </select>
+              <button type="submit" class="ripple-btn shimmer bg-white text-primary w-full px-8 py-4 rounded-xl font-bold text-base hover:bg-white/90 transition-all duration-300 shadow-lg shadow-white/20">
+                Book Appointment Now
+              </button>
+            </form>
+          </div>
+
+          <p class="text-white/60 text-sm flex items-center justify-center gap-2">
+            <span class="iconify" data-icon="lucide:phone" data-width="14"></span>
+            Or call us: +1 (555) 123-4567
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-dark text-white pt-20 pb-8 relative overflow-hidden">
+    <!-- Decorative -->
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <!-- Column 1: Logo & Info -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-lg">🦷</div>
+            <span class="text-xl font-bold">Smile<span class="text-sky">Craft</span></span>
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed">
+            Creating beautiful smiles with modern dentistry since 2009. Your trusted partner for comprehensive dental care.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-4">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300">
+              <span class="iconify text-white" data-icon="mdi:facebook" data-width="18"></span>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-sky hover:scale-110 transition-all duration-300">
+              <span class="iconify text-white" data-icon="mdi:twitter" data-width="18"></span>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-pink-500 hover:scale-110 transition-all duration-300">
+              <span class="iconify text-white" data-icon="mdi:instagram" data-width="18"></span>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-red-500 hover:scale-110 transition-all duration-300">
+              <span class="iconify text-white" data-icon="mdi:youtube" data-width="18"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest mb-6 text-white/80">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#hero" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Home</a></li>
+            <li><a href="#services" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Services</a></li>
+            <li><a href="#doctors" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Our Doctors</a></li>
+            <li><a href="#testimonials" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Testimonials</a></li>
+            <li><a href="#contact" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest mb-6 text-white/80">Our Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Teeth Whitening</a></li>
+            <li><a href="#" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Smile Makeover</a></li>
+            <li><a href="#" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Dental Implants</a></li>
+            <li><a href="#" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Braces & Aligners</a></li>
+            <li><a href="#" class="text-white/50 text-sm hover:text-sky transition-colors duration-300 flex items-center gap-2 link-hover"><span class="iconify" data-icon="lucide:chevron-right" data-width="14"></span>Root Canal</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact & Hours -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-widest mb-6 text-white/80">Contact & Hours</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="iconify text-sky flex-shrink-0 mt-0.5" data-icon="lucide:map-pin" data-width="16"></span>
+              <span class="text-white/50 text-sm">123 Smile Avenue, Health District, NY 10001</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="iconify text-sky flex-shrink-0" data-icon="lucide:phone" data-width="16"></span>
+              <span class="text-white/50 text-sm">+1 (555) 123-4567</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="iconify text-sky flex-shrink-0" data-icon="lucide:mail" data-width="16"></span>
+              <span class="text-white/50 text-sm">hello@smilecraft.com</span>
+            </li>
+            <li class="flex items-start gap-3 mt-4">
+              <span class="iconify text-sky flex-shrink-0 mt-0.5" data-icon="lucide:clock" data-width="16"></span>
+              <div class="text-white/50 text-sm space-y-1">
+                <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
+                <p>Saturday: 9:00 AM - 5:00 PM</p>
+                <p>Sunday: Emergency Only</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-white/30 text-sm">© 2024 SmileCraft Dental Clinic. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-white/30 text-sm hover:text-white transition-colors duration-300 link-hover">Privacy Policy</a>
+          <a href="#" class="text-white/30 text-sm hover:text-white transition-colors duration-300 link-hover">Terms of Service</a>
+          <a href="#" class="text-white/30 text-sm hover:text-white transition-colors duration-300 link-hover">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY BOTTOM MOBILE BUTTON ==================== -->
+  <div id="stickyBottom" class="sticky-bottom fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-md border-t border-slate-200 z-40 p-3 md:hidden shadow-lg">
+    <a href="#contact" class="ripple-btn bg-primary text-white w-full py-3 rounded-xl font-semibold text-center text-sm shadow-lg shadow-primary/30 flex items-center justify-center gap-2">
+      <span class="iconify" data-icon="lucide:calendar-check" data-width="18"></span>
+      Book Appointment
+    </a>
+  </div>
+
+  <!-- ==================== BACK TO TOP BUTTON ==================== -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <span class="iconify" data-icon="lucide:arrow-up" data-width="22"></span>
+  </button>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="toast fixed bottom-6 right-6 bg-dark text-white px-6 py-4 rounded-2xl shadow-2xl z-[70] flex items-center gap-3 max-w-sm">
+    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+      <span class="iconify" data-icon="lucide:check" data-width="16"></span>
+    </div>
+    <div>
+      <p class="font-semibold text-sm">Appointment Requested!</p>
+      <p class="text-white/60 text-xs">We'll contact you shortly to confirm.</p>
+    </div>
+  </div>
+
+  <!-- ==================== EXTERNAL SCRIPT ==================== -->
+  <script src="script.js"></script>
+</body>
+</html>
